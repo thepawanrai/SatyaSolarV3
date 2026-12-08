@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Palette derived from Satya Solar Solution brand logos + crisp White canvas */
+    --color-polar-white: #FFFFFF;
+    --color-polar-surface: #FFFFFF;
+    --color-marine-navy: #164059;
+    --color-deep-navy: #102F42;
+    --color-solar-yellow: #FBD40B;
+    --color-golden-yellow: #E5BE00;
+    --color-sunlight-yellow: #FDE45C;
+    --color-nature-green: #217B3F;
+    --color-forest-green: #175E2E;
+    --color-fresh-green: #63A838;
+    --color-pale-green: #EAF5EE;
+    --color-deep-charcoal: #111827;
+    --color-slate-grey: #5B6B7C;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #164059;
+    overflow-x: clip;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.dark body {
+    background-color: #111827;
+    color: #F9FAFB;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Solor-inspired Motion Choreography (Compositor-Only Animations) */
+@keyframes solor-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes solor-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes solor-float-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes solor-hero-zoom {
+  0% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-solor-spin {
+  animation: solor-spin-slow 20s linear infinite;
+}
+
+.animate-solor-marquee {
+  display: flex;
+  width: max-content;
+  animation: solor-marquee 34s linear infinite;
+}
+
+.animate-solor-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-solor-float {
+  animation: solor-float-gentle 5s ease-in-out infinite;
+}
+
+@keyframes solor-hiring-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.animate-solor-hero-zoom {
+  animation: solor-hero-zoom 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hiring-blink {
+  animation: solor-hiring-blink 1.2s ease-in-out infinite;
+}
+
+/* Diagonal sunlit glass sheen overlay on solar cards */
+.solor-image-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.solor-image-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.group:hover .solor-image-shine::after {
+  transform: translateX(360%) skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-solor-marquee {
+    animation: none;
+  }
+}
